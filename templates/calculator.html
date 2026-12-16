@@ -1,0 +1,39 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator</title>
+    <link rel="stylesheet" href="{% static 'css/calci.css' %}">
+</head>
+<body>
+    <div class="main">
+        {% if error %}
+            <p style="color: #b00020; font-weight: 600;">{{ error }}</p>
+        {% endif %}
+        <form action="{% url 'result' %}" method="POST">
+            {% csrf_token %}
+        <fieldset>
+            <legend>Simple Calculator</legend>
+
+            <table cellpadding="10px">
+                <tr>
+                    <td>Enter the first num: </td>
+                    <td><input type="number" step="any" required placeholder="Enter the first number." name="num1"></td>
+                </tr>
+                <tr>
+                    <td>Enter the second num: </td>
+                    <td><input type="number" step="any" required placeholder="Enter the second number." name="num2"></td>
+                </tr>
+            </table>
+            <button type="submit" value="ADD" name="operator">Add</button>
+            <button type="submit" value="SUB" name="operator">Sub</button>
+            <button type="submit" value="MUL" name="operator">Mul</button>
+            <button type="submit" value="DIV" name="operator">Div</button>
+
+        </fieldset>
+        </form>
+    </div>
+</body>
+</html>

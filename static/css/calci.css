@@ -1,0 +1,217 @@
+/* static/css/calci.css */
+
+:root {
+    --bg: #e8ecf1;
+    --panel: #ffffff;
+    --ink: #1b2430;
+    --muted: #5a6676;
+    --line: #cbd3de;
+    --field: #f5f7fa;
+    --accent: #2a5d9f;
+    --accent-hover: #1f4a82;
+    --accent-ink: #ffffff;
+    --focus: #f0a020;
+    --radius: 12px;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg: #12161c;
+        --panel: #1b222b;
+        --ink: #e9eef5;
+        --muted: #9aa7b8;
+        --line: #333e4c;
+        --field: #141a21;
+        --accent: #5b94d6;
+        --accent-hover: #7aaae2;
+        --accent-ink: #0e141b;
+    }
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    height: 100%;
+    margin: 0;
+}
+
+body {
+    display: grid;
+    place-items: center;
+    padding: 1.5rem;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.5;
+}
+
+.main {
+    width: 100%;
+    max-width: 460px;
+}
+
+/* ---------- Card ---------- */
+
+fieldset {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.75rem;
+    margin: 0;
+    padding: 1.5rem;
+    min-width: 0;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    box-shadow: 0 1px 2px rgba(20, 30, 45, 0.06), 0 12px 32px rgba(20, 30, 45, 0.1);
+}
+
+legend {
+    padding: 0 0.6rem;
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    color: var(--ink);
+}
+
+/* ---------- Inputs table ---------- */
+
+table {
+    grid-column: 1 / -1;
+    width: 100%;
+    margin-bottom: 0.5rem;
+    border-collapse: collapse;
+}
+
+td {
+    padding: 0.4rem 0 !important; /* overrides the cellpadding attribute */
+    vertical-align: middle;
+}
+
+td:first-child {
+    width: 40%;
+    padding-right: 0.75rem !important;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--muted);
+}
+
+input[type="number"] {
+    width: 100%;
+    padding: 0.7rem 0.85rem;
+    background: var(--field);
+    color: var(--ink);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    font: inherit;
+    font-size: 1.1rem;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+    transition: border-color 0.15s, box-shadow 0.15s;
+    appearance: textfield;
+    -moz-appearance: textfield;
+}
+
+input[type="number"]::placeholder {
+    color: var(--muted);
+    opacity: 0.6;
+    font-size: 0.85rem;
+    text-align: left;
+}
+
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+input[type="number"]:hover {
+    border-color: var(--muted);
+}
+
+input[type="number"]:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 28%, transparent);
+}
+
+/* ---------- Operator keys ---------- */
+
+button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.1rem;
+    padding: 0.7rem 0.25rem;
+    background: var(--accent);
+    color: var(--accent-ink);
+    border: 0;
+    border-radius: var(--radius);
+    font: inherit;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 3px 0 color-mix(in srgb, var(--accent) 60%, #000);
+    transition: background 0.15s, transform 0.08s, box-shadow 0.08s;
+}
+
+/* Operator symbol shown above each label */
+button::before {
+    font-size: 1.6rem;
+    font-weight: 500;
+    line-height: 1.1;
+}
+
+button[value="ADD"]::before { content: "+"; }
+button[value="SUB"]::before { content: "\2212"; }
+button[value="MUL"]::before { content: "\00D7"; }
+button[value="DIV"]::before { content: "\00F7"; }
+
+button:hover {
+    background: var(--accent-hover);
+}
+
+button:active {
+    transform: translateY(3px);
+    box-shadow: 0 0 0 color-mix(in srgb, var(--accent) 60%, #000);
+}
+
+button:focus-visible,
+input[type="number"]:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+}
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 420px) {
+    fieldset {
+        grid-template-columns: repeat(2, 1fr);
+        padding: 1.1rem;
+    }
+
+    /* stack label above input */
+    table,
+    tbody,
+    tr,
+    td {
+        display: block;
+        width: 100%;
+    }
+
+    td:first-child {
+        width: 100%;
+        padding-bottom: 0 !important;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+    }
+}
